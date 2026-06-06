@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网络聊天服务器</title>
+  <link rel="stylesheet" href="assets/css/splash.css">
+</head>
+<body>
+  <main class="splash" aria-label="系统初始化">
+    <div class="stars" aria-hidden="true"></div>
+    <section class="loader-panel">
+      <div class="ring" aria-hidden="true">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-progress" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-core">
+          <span id="loadPercent">0%</span>
+        </div>
+      </div>
+      <p class="load-state" id="loadState">正在初始化连接</p>
+    </section>
+  </main>
+
+  <script src="assets/js/splash.js"></script>
+</body>
+</html>

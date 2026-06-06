@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 - 网络聊天服务器</title>
+  <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body data-auth-page="register">
+  <main class="auth-shell">
+    <section class="brand-panel" aria-label="系统信息">
+      <a class="back-link" href="../index.html">返回入口</a>
+      <div class="brand-copy">
+        <p class="eyebrow">Create Account</p>
+        <h1>加入聊天系统</h1>
+        <p class="brand-text">注册账号后可以添加好友、创建群聊，并发送文字、图片、视频和文件消息。</p>
+      </div>
+      <div class="status-strip">
+        <span>Storage</span>
+        <strong>MySQL + Redis</strong>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-label="注册表单">
+      <div class="panel-head">
+        <p class="eyebrow">Account</p>
+        <h2>注册</h2>
+      </div>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <label class="field">
+          <span>用户名</span>
+          <input id="username" name="username" type="text" autocomplete="username" placeholder="4 到 32 位字母、数字或下划线" required>
+        </label>
+
+        <label class="field">
+          <span>昵称</span>
+          <input id="nickname" name="nickname" type="text" autocomplete="nickname" placeholder="请输入昵称" required>
+        </label>
+
+        <label class="field">
+          <span>密码</span>
+          <div class="password-row">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位" required>
+            <button class="icon-button" type="button" data-toggle-password="password" aria-label="显示或隐藏密码">◎</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>确认密码</span>
+          <div class="password-row">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="再次输入密码" required>
+            <button class="icon-button" type="button" data-toggle-password="confirmPassword" aria-label="显示或隐藏密码">◎</button>
+          </div>
+        </label>
+
+        <section class="avatar-picker" aria-label="头像设置">
+          <div class="avatar-preview" id="registerAvatarPreview" aria-hidden="true">头像</div>
+          <div class="avatar-actions">
+            <label class="secondary-button file-button" for="avatarFile">选择头像</label>
+            <input id="avatarFile" name="avatar" type="file" accept="image/png,image/jpeg,image/webp">
+            <button class="secondary-button" id="clearAvatarBtn" type="button">无头像</button>
+          </div>
+        </section>
+
+        <p id="formMessage" class="form-message" role="status"></p>
+
+        <button id="submitBtn" class="primary-button" type="submit">注册</button>
+      </form>
+
+      <p class="switch-text">已有账号？<a href="login.html">返回登录</a></p>
+    </section>
+  </main>
+
+  <script src="../assets/js/api.js?v=20260604-avatar2"></script>
+  <script src="../assets/js/auth.js?v=20260604-avatar2"></script>
+</body>
+</html>

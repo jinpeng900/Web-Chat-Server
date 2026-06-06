@@ -1,0 +1,36 @@
+{
+  "name": "chat-demo-client",
+  "version": "0.1.0",
+  "description": "Client-only desktop shell for the chat server",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage dir"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.chat.client",
+    "productName": "ChatClient",
+    "asar": true,
+    "directories": {
+      "output": "../dist-client-electron"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "client.env"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "dir"
+      ],
+      "category": "Network"
+    }
+  }
+}

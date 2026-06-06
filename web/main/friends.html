@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>好友管理</title>
+  <link rel="stylesheet" href="../assets/css/app.css?v=20260606-kickmember1">
+</head>
+<body data-app-page="friends">
+  <main class="app-shell">
+    <aside class="side-nav">
+      <div class="brand-mark">IM</div>
+      <nav aria-label="主导航">
+        <a href="chat.html">聊天</a>
+        <a class="active" href="friends.html">好友</a>
+        <a href="groups.html">群聊</a>
+        <a href="../auth/login.html" id="logoutLink">退出</a>
+      </nav>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Friends</p>
+          <h1>好友管理</h1>
+        </div>
+        <button class="user-pill" id="userPill" type="button" title="个人资料" aria-label="打开个人资料">
+          <span class="pill-avatar">...</span>
+        </button>
+      </header>
+
+      <section class="friend-workbench" id="friendWorkbench">
+        <div class="module-head">
+          <div>
+            <p class="eyebrow">Contacts</p>
+            <h2>好友与申请</h2>
+          </div>
+          <button class="outline-button" id="refreshFriendsBtn" type="button">刷新</button>
+        </div>
+
+        <div class="friend-grid">
+          <section class="friend-panel">
+            <h3>添加好友</h3>
+            <div class="search-row">
+              <input id="friendKeyword" type="text" placeholder="输入用户名或昵称">
+              <button class="save-button" id="searchFriendBtn" type="button">搜索</button>
+            </div>
+            <div class="compact-list" id="searchResultList"></div>
+          </section>
+
+          <section class="friend-panel">
+            <h3>待处理申请</h3>
+            <div class="compact-list" id="receivedRequestList"></div>
+          </section>
+
+          <section class="friend-panel">
+            <h3>我的好友</h3>
+            <div class="compact-list" id="friendList"></div>
+          </section>
+        </div>
+        <p class="profile-message" id="friendMessage" role="status"></p>
+      </section>
+    </section>
+  </main>
+
+  <div class="profile-modal" id="profileModal" hidden>
+    <div class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="profile-head">
+        <div>
+          <p class="eyebrow">Profile</p>
+          <h2 id="profileTitle">个人资料</h2>
+        </div>
+        <button class="icon-action" id="closeProfileBtn" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <section class="profile-avatar-block">
+        <div class="profile-avatar" id="profileAvatarPreview">我</div>
+        <div class="profile-avatar-actions">
+          <label class="outline-button" for="profileAvatarFile">上传头像</label>
+          <input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <button class="outline-button danger" id="deleteAvatarBtn" type="button">删除头像</button>
+        </div>
+      </section>
+
+      <form class="profile-form" id="profileForm" novalidate>
+        <label class="profile-field">
+          <span>用户名</span>
+          <input id="profileUsername" type="text" maxlength="32" required>
+        </label>
+        <label class="profile-field">
+          <span>昵称</span>
+          <input id="profileNickname" type="text" maxlength="64" required>
+        </label>
+        <label class="profile-field">
+          <span>个人简介</span>
+          <textarea id="profileBio" maxlength="255" rows="4"></textarea>
+        </label>
+        <p class="profile-message" id="profileMessage" role="status"></p>
+        <button class="save-button" id="saveProfileBtn" type="submit">保存资料</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="profile-modal" id="friendPreviewModal" hidden>
+    <div class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="friendPreviewTitle">
+      <div class="profile-head">
+        <div>
+          <p class="eyebrow">Friend</p>
+          <h2 id="friendPreviewTitle">好友资料</h2>
+        </div>
+        <button class="icon-action" id="closeFriendPreviewBtn" type="button" aria-label="关闭">×</button>
+      </div>
+      <section class="friend-preview-body" id="friendPreviewBody"></section>
+      <div class="friend-preview-actions">
+        <button class="save-button" id="messageFriendBtn" type="button">发消息</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js?v=20260604-friends2"></script>
+  <script src="../assets/js/app.js?v=20260604-friends2"></script>
+  <script src="../assets/js/friends.js?v=20260604-chatlink1"></script>
+</body>
+</html>

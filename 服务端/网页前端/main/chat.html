@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聊天工作台</title>
+  <link rel="stylesheet" href="../assets/css/app.css?v=20260606-kickmember1">
+</head>
+<body data-app-page="chat">
+  <main class="app-shell">
+    <aside class="side-nav">
+      <div class="brand-mark">IM</div>
+      <nav aria-label="主导航">
+        <a class="active" href="chat.html">聊天</a>
+        <a href="friends.html">好友</a>
+        <a href="groups.html">群聊</a>
+        <a href="../auth/login.html" id="logoutLink">退出</a>
+      </nav>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Chat Console</p>
+          <h1>聊天工作台</h1>
+        </div>
+        <button class="user-pill" id="userPill" type="button" title="个人资料" aria-label="打开个人资料">
+          <span class="pill-avatar">...</span>
+        </button>
+      </header>
+
+      <section class="chat-layout">
+        <aside class="conversation-panel">
+          <div class="module-head">
+            <div>
+              <p class="eyebrow">Conversations</p>
+              <h2>会话列表</h2>
+            </div>
+            <div class="head-actions">
+              <button class="outline-button" id="createGroupBtn" type="button">建群</button>
+              <button class="outline-button" id="refreshConversationsBtn" type="button">刷新</button>
+            </div>
+          </div>
+          <div class="compact-list" id="conversationList"></div>
+        </aside>
+
+        <section class="empty-state" id="chatEmptyState">
+          <h2>选择一个会话</h2>
+          <p>从左侧会话列表选择好友，或从好友页点击“发消息”进入聊天。</p>
+        </section>
+
+        <section class="chat-panel" id="chatPanel" hidden>
+          <header class="chat-peer-head" id="chatPeerHead"></header>
+          <div class="message-list" id="messageList"></div>
+        <form class="message-compose" id="messageForm">
+            <div class="attach-actions" aria-label="附件发送">
+              <label class="mini-button" for="imageInput">图片</label>
+              <input id="imageInput" type="file" accept="image/*" multiple>
+              <label class="mini-button" for="videoInput">视频</label>
+              <input id="videoInput" type="file" accept="video/*" multiple>
+              <label class="mini-button" for="fileInput">文件</label>
+              <input id="fileInput" type="file" multiple>
+            </div>
+            <input id="messageInput" type="text" placeholder="输入文字消息">
+            <button class="save-button" type="submit">发送</button>
+        </form>
+        <p class="profile-message" id="chatMessage" role="status"></p>
+        <div class="drop-hint" id="dropHint" hidden>释放鼠标上传并发送文件</div>
+      </section>
+      </section>
+    </section>
+  </main>
+
+  <div class="profile-modal" id="profileModal" hidden>
+    <div class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="profile-head">
+        <div>
+          <p class="eyebrow">Profile</p>
+          <h2 id="profileTitle">个人资料</h2>
+        </div>
+        <button class="icon-action" id="closeProfileBtn" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <section class="profile-avatar-block">
+        <div class="profile-avatar" id="profileAvatarPreview">我</div>
+        <div class="profile-avatar-actions">
+          <label class="outline-button" for="profileAvatarFile">上传头像</label>
+          <input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <button class="outline-button danger" id="deleteAvatarBtn" type="button">删除头像</button>
+        </div>
+      </section>
+
+      <form class="profile-form" id="profileForm" novalidate>
+        <label class="profile-field">
+          <span>用户名</span>
+          <input id="profileUsername" type="text" maxlength="32" required>
+        </label>
+        <label class="profile-field">
+          <span>昵称</span>
+          <input id="profileNickname" type="text" maxlength="64" required>
+        </label>
+        <label class="profile-field">
+          <span>个人简介</span>
+          <textarea id="profileBio" maxlength="255" rows="4"></textarea>
+        </label>
+        <p class="profile-message" id="profileMessage" role="status"></p>
+        <button class="save-button" id="saveProfileBtn" type="submit">保存资料</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="profile-modal" id="groupModal" hidden>
+    <div class="profile-dialog group-dialog" role="dialog" aria-modal="true" aria-labelledby="groupTitle">
+      <div class="profile-head">
+        <div>
+          <p class="eyebrow">Group</p>
+          <h2 id="groupTitle">创建群聊</h2>
+        </div>
+        <button class="icon-action" id="closeGroupBtn" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <section class="profile-avatar-block">
+        <div class="profile-avatar" id="groupAvatarPreview">群</div>
+        <div class="profile-avatar-actions">
+          <label class="outline-button" id="groupAvatarUploadLabel" for="groupAvatarFile">上传群头像</label>
+          <input id="groupAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <button class="outline-button danger" id="dismissGroupBtn" type="button" hidden>解散群聊</button>
+        </div>
+      </section>
+
+      <form class="profile-form" id="groupForm" novalidate>
+        <label class="profile-field">
+          <span>群名</span>
+          <input id="groupName" type="text" maxlength="128" required>
+        </label>
+        <label class="profile-field">
+          <span>群号</span>
+          <input id="groupNo" type="text" readonly>
+        </label>
+        <label class="profile-field">
+          <span>群公告</span>
+          <textarea id="groupNotice" maxlength="1024" rows="3"></textarea>
+        </label>
+        <section class="group-friends-block" id="groupInviteBlock">
+          <div class="module-head small">
+            <div>
+              <p class="eyebrow">Members</p>
+              <h3>邀请好友</h3>
+            </div>
+            <button class="outline-button" id="reloadGroupFriendsBtn" type="button">刷新好友</button>
+          </div>
+          <div class="compact-list selectable-list" id="groupFriendList"></div>
+        </section>
+        <section class="group-friends-block" id="groupMembersBlock" hidden>
+          <div class="module-head small">
+            <div>
+              <p class="eyebrow">Current</p>
+              <h3>群成员</h3>
+            </div>
+          </div>
+          <div class="compact-list" id="groupMemberList"></div>
+        </section>
+        <p class="profile-message" id="groupMessage" role="status"></p>
+        <button class="save-button" id="saveGroupBtn" type="submit">创建群聊</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="profile-modal" id="userPreviewModal" hidden>
+    <div class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="userPreviewTitle">
+      <div class="profile-head">
+        <div>
+          <p class="eyebrow">User</p>
+          <h2 id="userPreviewTitle">用户资料</h2>
+        </div>
+        <button class="icon-action" id="closeUserPreviewBtn" type="button" aria-label="关闭">×</button>
+      </div>
+      <section class="friend-preview-body" id="userPreviewBody"></section>
+      <div class="friend-preview-actions">
+        <button class="outline-button" id="addUserFriendBtn" type="button">发送好友申请</button>
+        <button class="save-button" id="messageUserBtn" type="button">发消息</button>
+      </div>
+      <p class="profile-message" id="userPreviewMessage" role="status"></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js?v=20260604-file1"></script>
+  <script src="../assets/js/app.js?v=20260604-chatlink1"></script>
+  <script src="../assets/js/chat.js?v=20260606-kickmember1"></script>
+</body>
+</html>
